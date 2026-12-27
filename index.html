@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Which telecom customers leave, and why?</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#172033;--a:#d1495b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121826;--card:#1c2436;--ink:#e8ecf4;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px}
+h1{border-left:8px solid var(--a);padding-left:14px;line-height:1.2}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.k{display:flex;flex-wrap:wrap;gap:32px;margin:24px 0}.k b{display:block;font-size:2rem;color:var(--a)}
+section{background:var(--card);padding:16px;border-radius:8px;min-width:0}h2{font-size:1rem}
+</style></head><body><main><h1>Which telecom customers leave, and why?</h1><p>Churn analysis of the IBM Telco sample dataset (a fictional company).</p>
+<div class="k" id="k"></div><div class="g" id="g"></div>
+<h2>Recommendations</h2><ul><li>Offer month-to-month customers an incentive to move to a yearly contract.</li><li>Add onboarding check-ins during the first 12 months.</li><li>Investigate price and service quality for fiber optic customers.</li><li>Test a small discount for switching from electronic check to auto-pay.</li></ul></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="data.js"></script><script>
+for (const [n,v] of Object.entries(DATA.kpis[0]))
+  k.innerHTML += `<div><b>${v.toLocaleString()}</b>${n}</div>`;
+Chart.defaults.color = getComputedStyle(document.body).color;
+for (const [key,title,type] of [['contract','Churn % by contract','bar'],['tenure','Churn % by tenure','bar'],['internet','Churn % by internet service','bar'],['payment','Churn % by payment method','bar']]) {
+  const s = document.createElement('section');
+  s.innerHTML = `<h2>${title}</h2><canvas></canvas>`; g.append(s);
+  new Chart(s.querySelector('canvas'), {type,
+    data:{labels:DATA[key].map(r=>r.label), datasets:[{data:DATA[key].map(r=>r.value),
+      backgroundColor:'#d1495b', borderColor:'#d1495b'}]},
+    options:{plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}}}});
+}
+</script></body></html>
