@@ -18,3 +18,12 @@ FROM t  GROUP BY 1 ORDER BY 2 DESC;
 SELECT PaymentMethod AS label, ROUND(100.0*AVG(Churn='Yes'),1) AS value
 FROM t  GROUP BY 1 ORDER BY 2 DESC;
 
+-- name: status
+SELECT CASE Churn WHEN 'Yes' THEN 'Churned' ELSE 'Retained' END AS label, COUNT(*) AS value FROM t GROUP BY 1;
+
+-- name: mix
+SELECT Contract AS label, SUM(Churn='No') AS Retained, SUM(Churn='Yes') AS Churned FROM t GROUP BY 1;
+
+-- name: lost
+SELECT PaymentMethod AS label, COUNT(*) AS value FROM t WHERE Churn='Yes' GROUP BY 1 ORDER BY 2 DESC;
+
